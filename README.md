@@ -1,10 +1,23 @@
 # cStar AI Plugin, Skills, and MCP Bundle
 
-Official skills, guardrails, and MCP configuration for **[cStar](https://www.cstar.help)**, the headless customer support platform ($15/seat flat, zero AI markup).
+Official skills, guardrails, and MCP configuration for **[cStar](https://www.cstar.help)**. Built once on open **`SKILL.md`** and **MCP** standards so one bundle works across Google Antigravity, Claude Code, Cursor, Gemini CLI, OpenAI Codex, and `skills.sh`.
 
-Built once on open **`SKILL.md`** and **MCP** standards so one bundle works across Google Antigravity, Claude Code, Cursor, Gemini CLI, OpenAI Codex, and `skills.sh`.
+## What is cStar?
 
-## What is inside
+**[cStar](https://www.cstar.help)** is a calm, headless customer support platform for small teams (2 to 25 people) and new software businesses.
+
+- **Two sides, one desk:** Your customers get a fast, calm Help Center, live chat widget, and clean `support@yourdomain.com` email replies. Your team gets a fun, game-inspired workspace (XP, 42 co-op bosses, Focus FM, and one-click Boring Mode when you want a plain desk).
+- **Simple, locked pricing:** `$15/seat/month` flat, monthly only, one plan with every feature, zero add-ons, and a written price promise ("the price you join at is the price you keep").
+- **Bring Your Own AI Key (BYOK, `$0` markup):** Connect OpenAI, Anthropic, Google Gemini, or OpenRouter directly with zero per-resolution AI fees, or run completely AI-free.
+- **Headless and programmable:** Use the built-in desk out of the box, or embed live support into your own app with `@cstar.help/js`, `@cstar.help/react`, `@cstar.help/svelte`, `cstar.yaml` Support-as-Code, and this MCP server.
+
+Try it right now with zero signup:
+
+- **Paste your own website URL** for an instant Help Center + live chat preview: https://www.cstar.help/try
+- **Play 8 live headless Support Worlds** (Tavern, Terminal TUI, Store Admin, Kanban, Split-Screen): https://www.cstar.help/worlds
+- **Compare 12-month help desk bills** (including live BYOK AI costs): https://www.cstar.help/tools/cost-calculator
+
+## What is inside this repo
 
 ### 4 Focused Skills (`skills/`)
 
@@ -59,7 +72,7 @@ Add to your MCP config (`mcp.json` or `claude_desktop_config.json`):
 }
 ```
 
-Authenticate the CLI once with a test or live key:
+Authenticate the CLI once with a test or live key (or set `CSTAR_API_KEY`):
 
 ```bash
 npx @cstar.help/cli login --api-key sk_test_your_key_here
@@ -67,6 +80,7 @@ npx @cstar.help/cli login --api-key sk_test_your_key_here
 
 ## Links
 
+- Instant URL live preview: https://www.cstar.help/try
 - Live headless demos (8 Support Worlds + Split-Screen): https://www.cstar.help/worlds
 - Developer docs and API reference: https://www.cstar.help/developers
 - Full AI context file: https://www.cstar.help/developers/cstar-ai-context.md
