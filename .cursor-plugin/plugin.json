@@ -1,0 +1,16 @@
+{
+	"name": "cstar",
+	"displayName": "cStar Help Desk",
+	"version": "1.0.0",
+	"description": "Build headless customer support UIs with @cstar.help/js, triage tickets via MCP, and draft calm, kind replies.",
+	"author": {
+		"name": "cStar",
+		"url": "https://www.cstar.help"
+	},
+	"homepage": "https://www.cstar.help/developers",
+	"repository": "https://github.com/msjoshlopez/cstar-ai",
+	"license": "MIT",
+	"logo": "assets/logo.svg",
+	"skills": "./skills/",
+	"mcpServers": "./mcp_config.json"
+}

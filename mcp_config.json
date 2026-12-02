@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"cstar": {
+			"command": "npx",
+			"args": ["-y", "@cstar.help/cli", "mcp-server", "--stdio"]
+		}
+	}
+}

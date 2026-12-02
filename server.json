@@ -1,0 +1,53 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "help.cstar/cstar",
+	"description": "Official cStar MCP server for headless customer support: read, search, create, reply to, and update tickets, inspect customers and analytics, and read SDK docs.",
+	"repository": {
+		"url": "https://github.com/msjoshlopez/cstar",
+		"source": "github",
+		"subfolder": "packages/cli"
+	},
+	"version": "0.12.0",
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://www.cstar.help/api/mcp",
+			"headers": [
+				{
+					"name": "Authorization",
+					"description": "Bearer secret API key (Bearer sk_test_... or Bearer sk_live_...)",
+					"isRequired": true,
+					"isSecret": true
+				}
+			]
+		}
+	],
+	"packages": [
+		{
+			"registryType": "npm",
+			"identifier": "@cstar.help/cli",
+			"version": "0.12.0",
+			"transport": {
+				"type": "stdio"
+			},
+			"packageArguments": [
+				{
+					"type": "positional",
+					"value": "mcp-server"
+				},
+				{
+					"type": "named",
+					"name": "--stdio"
+				}
+			],
+			"environmentVariables": [
+				{
+					"name": "CSTAR_API_KEY",
+					"description": "Optional override for stored ~/.cstar/config.json API key (sk_test_ or sk_live_)",
+					"isRequired": false,
+					"isSecret": true
+				}
+			]
+		}
+	]
+}

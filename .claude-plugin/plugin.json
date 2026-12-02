@@ -1,0 +1,15 @@
+{
+	"name": "cstar",
+	"version": "1.0.0",
+	"description": "cStar headless customer support skills and MCP server: install SDKs, embed custom ticket drawers, triage tickets via CLI/MCP, and write calm, kind customer replies.",
+	"author": {
+		"name": "cStar",
+		"url": "https://www.cstar.help"
+	},
+	"homepage": "https://www.cstar.help/developers",
+	"repository": "https://github.com/msjoshlopez/cstar-ai",
+	"license": "MIT",
+	"keywords": ["cstar", "customer-support", "help-desk", "headless", "mcp", "sdk"],
+	"skills": "./skills/",
+	"mcpServers": "./mcp_config.json"
+}

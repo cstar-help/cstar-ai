@@ -1,0 +1,21 @@
+{
+	"name": "cstar",
+	"displayName": "cStar Help Desk",
+	"version": "1.0.0",
+	"description": "Headless customer support platform ($15/seat flat). Install cStar SDKs, embed custom ticket drawers, triage tickets via MCP, and draft calm, kind replies.",
+	"logo": "assets/logo.svg",
+	"author": {
+		"name": "cStar",
+		"url": "https://www.cstar.help"
+	},
+	"homepage": "https://www.cstar.help/developers",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/msjoshlopez/cstar-ai"
+	},
+	"suggestedPrompts": [
+		"Install @cstar.help/js and embed an open-tickets drawer in my admin app",
+		"List my open cStar tickets and summarize what needs attention first",
+		"Draft a calm, clear reply for a customer asking about a duplicate charge"
+	]
+}

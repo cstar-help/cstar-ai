@@ -1,0 +1,12 @@
+{
+	"name": "cstar",
+	"description": "Official cStar headless customer support skills for AI coding agents and support teams.",
+	"homepage": "https://www.cstar.help/developers",
+	"repository": "https://github.com/msjoshlopez/cstar-ai",
+	"skills": [
+		"skills/cstar-setup",
+		"skills/cstar-headless",
+		"skills/cstar-ops",
+		"skills/bold-kindness-replies"
+	]
+}

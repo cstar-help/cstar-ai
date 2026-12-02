@@ -1,0 +1,16 @@
+{
+	"name": "cstar-marketplace",
+	"owner": {
+		"name": "cStar",
+		"url": "https://www.cstar.help"
+	},
+	"plugins": [
+		{
+			"name": "cstar",
+			"source": ".",
+			"description": "cStar headless customer support skills and MCP server: install SDKs, build custom Support Worlds, triage tickets, and write calm customer replies.",
+			"version": "1.0.0",
+			"category": "customer-support"
+		}
+	]
+}
