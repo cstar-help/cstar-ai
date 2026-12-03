@@ -1,7 +1,7 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "1.0.0",
+	"version": "0.12.1",
 	"description": "Headless customer support platform ($15/seat flat). Install cStar SDKs, embed custom ticket drawers, triage tickets via MCP, and draft calm, kind replies.",
 	"logo": "assets/logo.svg",
 	"author": {

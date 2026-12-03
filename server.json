@@ -1,13 +1,14 @@
 {
 	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
 	"name": "help.cstar/cstar",
-	"description": "Official cStar MCP server for headless customer support: read, search, create, reply to, and update tickets, inspect customers and analytics, and read SDK docs.",
+	"title": "cStar Help Desk",
+	"description": "Headless customer support: triage, search, reply to, and update tickets from your AI agent.",
+	"websiteUrl": "https://www.cstar.help/developers",
 	"repository": {
-		"url": "https://github.com/msjoshlopez/cstar",
-		"source": "github",
-		"subfolder": "packages/cli"
+		"url": "https://github.com/msjoshlopez/cstar-ai",
+		"source": "github"
 	},
-	"version": "0.12.0",
+	"version": "0.12.1",
 	"remotes": [
 		{
 			"type": "streamable-http",
@@ -15,9 +16,18 @@
 			"headers": [
 				{
 					"name": "Authorization",
-					"description": "Bearer secret API key (Bearer sk_test_... or Bearer sk_live_...)",
+					"description": "Bearer authentication header using your cStar secret API key",
+					"value": "Bearer {api_key}",
 					"isRequired": true,
-					"isSecret": true
+					"isSecret": true,
+					"variables": {
+						"api_key": {
+							"description": "Your cStar secret API key (sk_test_... or sk_live_...)",
+							"placeholder": "sk_test_...",
+							"isRequired": true,
+							"isSecret": true
+						}
+					}
 				}
 			]
 		}
@@ -25,8 +35,10 @@
 	"packages": [
 		{
 			"registryType": "npm",
+			"registryBaseUrl": "https://registry.npmjs.org",
 			"identifier": "@cstar.help/cli",
-			"version": "0.12.0",
+			"version": "0.12.1",
+			"runtimeHint": "npx",
 			"transport": {
 				"type": "stdio"
 			},
@@ -43,8 +55,9 @@
 			"environmentVariables": [
 				{
 					"name": "CSTAR_API_KEY",
-					"description": "Optional override for stored ~/.cstar/config.json API key (sk_test_ or sk_live_)",
-					"isRequired": false,
+					"description": "Your cStar secret API key (sk_test_... or sk_live_...). Overrides ~/.cstar/config.json if set.",
+					"placeholder": "sk_test_...",
+					"isRequired": true,
 					"isSecret": true
 				}
 			]

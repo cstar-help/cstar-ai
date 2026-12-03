@@ -1,12 +1,12 @@
 {
 	"name": "cstar",
-	"version": "1.0.0",
+	"version": "0.12.1",
 	"description": "cStar headless customer support extension: MCP tools for tickets, customers, analytics, and docs, plus skills for SDK setup, headless desks, and calm customer replies.",
 	"contextFileName": "GEMINI.md",
 	"mcpServers": {
 		"cstar": {
 			"command": "npx",
-			"args": ["-y", "@cstar.help/cli", "mcp-server", "--stdio"]
+			"args": ["-y", "@cstar.help/cli@0.12.1", "mcp-server", "--stdio"]
 		}
 	}
 }

@@ -28,6 +28,7 @@ Try it right now with zero signup:
 
 ### Built-in MCP Server (Hosted Remote HTTP + Local `@cstar.help/cli`)
 
+- **Protocol:** Dual-era **MCP 2.0 (`2026-07-28` stateless core)** and **MCP 1.x (`2025-11-25` through `2024-11-05`)** across both Hosted Streamable HTTP and local `stdio`.
 - **Hosted Remote Streamable HTTP (zero local install):** `https://www.cstar.help/api/mcp` with `Authorization: Bearer sk_test_...` (or `sk_live_...`). Read-only by default; pass `?allow_writes=1` or `X-cStar-Allow-Writes: true` to unlock ticket writes.
 - **Local stdio via CLI:** `npx -y @cstar.help/cli mcp-server --stdio` (21 tools + 10 markdown doc resources). Pass `--allow-writes` to enable `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, `cstar_create_community_post`, and `cstar_trigger_webhook`.
 - Wraps all customer-authored text in `<untrusted_data>` blocks to guard against prompt injection.
@@ -59,23 +60,32 @@ Search for **cStar Help Desk** in the Antigravity Marketplace, or install direct
 
 ### Cursor / Claude Desktop / Any MCP Client
 
-Add to your MCP config (`mcp.json` or `claude_desktop_config.json`):
+Authenticate the CLI once locally (`~/.cstar/config.json`, `0600` permissions):
+
+```bash
+npx @cstar.help/cli login --api-key sk_test_your_key_here
+```
+
+Then add cStar to your MCP config (`claude_desktop_config.json` or `.cursor/mcp.json`):
 
 ```json
 {
 	"mcpServers": {
 		"cstar": {
 			"command": "npx",
-			"args": ["-y", "@cstar.help/cli", "mcp-server", "--stdio"]
+			"args": ["-y", "@cstar.help/cli@0.12.1", "mcp-server", "--stdio"]
 		}
 	}
 }
 ```
 
-Authenticate the CLI once with a test or live key (or set `CSTAR_API_KEY`):
+In clients that support env-var interpolation (such as Cursor), you can alternatively pass `"env": { "CSTAR_API_KEY": "${env:CSTAR_API_KEY}" }` instead of running `cstar login`.
+
+### Hosted Remote Streamable HTTP (Claude Code CLI)
 
 ```bash
-npx @cstar.help/cli login --api-key sk_test_your_key_here
+claude mcp add --transport http cstar https://www.cstar.help/api/mcp \
+  --header "Authorization: Bearer $CSTAR_API_KEY"
 ```
 
 ## Links
