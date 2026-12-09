@@ -9,9 +9,22 @@ Use this skill to wire cStar into a JavaScript, TypeScript, React, Next.js, or S
 
 Full live reference (always check if unsure about a field): `https://www.cstar.help/developers/cstar-ai-context.md`
 
+## Step 0: Check whether the user already has a cStar team
+
+- **No account yet?** Call `cstar_preview_site({ url })` (works with zero signup or API key!) to show how cStar's Help Center and chat widget look on their website right now, and share https://www.cstar.help/try or the 14-day no-card trial at https://www.cstar.help/team/signup.
+- **Already connected via MCP?** Call `cstar_get_workspace_setup` FIRST. It automatically returns their exact `teamId`, `teamSlug`, ready-to-paste chat widget `<script>` tag, inbound support email forwarding address (`support+{slug}@cstar.help`), Help Center URL, valid status/priority keys, and setup checklist so you never need to ask them to hunt through Settings.
+
 ## Step 1: Pick the right integration surface
 
-- **Fastest drop-in chat widget (zero backend code):** Embed the prebuilt script tag in your site HTML. Your team answers from the built-in cStar inbox ($15/seat flat).
+- **Fastest drop-in chat widget (zero backend code):** Embed the universal loader right before `</body>` (use the exact `chatWidget.scriptTag` returned by `cstar_get_workspace_setup`):
+
+```html
+<script src="https://www.cstar.help/cstar.js?team=YOUR_TEAM_SLUG" async></script>
+```
+
+Your team answers from the built-in cStar inbox ($15/seat flat). Forward `support@yourdomain.com` to the team's `supportEmail` (`support+{slug}@cstar.help`) so emails become tickets automatically.
+
+- **Starter Help Center articles:** If `cstar_get_workspace_setup` shows `hasArticles: false` and writes are enabled (`--allow-writes` or `?allow_writes=1`), scan the user's repo or docs and draft starter Help Center articles directly with `cstar_create_article` (defaults safely to `draft` until the user approves publishing).
 - **Public Help Center or Community inside your app:** Use `@cstar.help/js`, `@cstar.help/react`, or `@cstar.help/svelte` with a **publishable key (`pk_test_` or `pk_live_`)**. Publishable keys are safe in browser bundles and only read public articles and community posts.
 - **Tickets, customers, replies, or custom admin desks:** Use `@cstar.help/js` on your **server only** with a **secret key (`sk_test_` or `sk_live_`)**.
 
@@ -19,7 +32,7 @@ Full live reference (always check if unsure about a field): `https://www.cstar.h
 
 - **NEVER** expose `sk_live_` or `sk_test_` in browser code, `PUBLIC_*`, `NEXT_PUBLIC_*`, or `VITE_*` env vars.
 - Start with `sk_test_` and `pk_test_`. Test keys read and write isolated test records and never touch live customers.
-- Verify credentials with one call:
+- Get `teamId` automatically via `cstar_get_workspace_setup` (or `cstar_get_status`), or verify credentials with one call:
 
 ```bash
 curl https://www.cstar.help/api/v1/auth/whoami \

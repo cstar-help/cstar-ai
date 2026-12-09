@@ -1,7 +1,7 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.1",
+	"version": "0.12.2",
 	"description": "Build headless customer support UIs with @cstar.help/js, triage tickets via MCP, and draft calm, kind replies.",
 	"author": {
 		"name": "cStar",

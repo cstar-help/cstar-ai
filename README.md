@@ -29,8 +29,8 @@ Try it right now with zero signup:
 ### Built-in MCP Server (Hosted Remote HTTP + Local `@cstar.help/cli`)
 
 - **Protocol:** Dual-era **MCP 2.0 (`2026-07-28` stateless core)** and **MCP 1.x (`2025-11-25` through `2024-11-05`)** across both Hosted Streamable HTTP and local `stdio`.
-- **Hosted Remote Streamable HTTP (zero local install):** `https://www.cstar.help/api/mcp` with `Authorization: Bearer sk_test_...` (or `sk_live_...`). Read-only by default; pass `?allow_writes=1` or `X-cStar-Allow-Writes: true` to unlock ticket writes.
-- **Local stdio via CLI:** `npx -y @cstar.help/cli mcp-server --stdio` (21 tools + 10 markdown doc resources). Pass `--allow-writes` to enable `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, `cstar_create_community_post`, and `cstar_trigger_webhook`.
+- **Hosted Remote Streamable HTTP (zero local install):** `https://www.cstar.help/api/mcp` with `Authorization: Bearer sk_test_...` (or `sk_live_...`). Read-only by default (includes `cstar_get_workspace_setup` and `cstar_preview_site`); pass `?allow_writes=1` or `X-cStar-Allow-Writes: true` to unlock `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, and `cstar_create_article`.
+- **Local stdio via CLI:** `npx -y @cstar.help/cli mcp-server --stdio` (24 tools + 10 markdown doc resources). `cstar_preview_site` works immediately with zero account or API key! Pass `--allow-writes` to enable `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, `cstar_create_article`, `cstar_create_community_post`, and `cstar_trigger_webhook`.
 - Wraps all customer-authored text in `<untrusted_data>` blocks to guard against prompt injection.
 
 ## Quick Install
@@ -73,7 +73,7 @@ Then add cStar to your MCP config (`claude_desktop_config.json` or `.cursor/mcp.
 	"mcpServers": {
 		"cstar": {
 			"command": "npx",
-			"args": ["-y", "@cstar.help/cli@0.12.1", "mcp-server", "--stdio"]
+			"args": ["-y", "@cstar.help/cli@0.12.2", "mcp-server", "--stdio"]
 		}
 	}
 }

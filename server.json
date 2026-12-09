@@ -4,11 +4,23 @@
 	"title": "cStar Help Desk",
 	"description": "Headless customer support: triage, search, reply to, and update tickets from your AI agent.",
 	"websiteUrl": "https://www.cstar.help/developers",
+	"icons": [
+		{
+			"src": "https://www.cstar.help/apple-touch-icon.png",
+			"mimeType": "image/png",
+			"sizes": ["180x180"]
+		},
+		{
+			"src": "https://www.cstar.help/favicon.svg",
+			"mimeType": "image/svg+xml",
+			"sizes": ["any"]
+		}
+	],
 	"repository": {
 		"url": "https://github.com/msjoshlopez/cstar-ai",
 		"source": "github"
 	},
-	"version": "0.12.1",
+	"version": "0.12.2",
 	"remotes": [
 		{
 			"type": "streamable-http",
@@ -37,7 +49,7 @@
 			"registryType": "npm",
 			"registryBaseUrl": "https://registry.npmjs.org",
 			"identifier": "@cstar.help/cli",
-			"version": "0.12.1",
+			"version": "0.12.2",
 			"runtimeHint": "npx",
 			"transport": {
 				"type": "stdio"
