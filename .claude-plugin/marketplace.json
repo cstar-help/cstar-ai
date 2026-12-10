@@ -9,7 +9,7 @@
 			"name": "cstar",
 			"source": ".",
 			"description": "cStar headless customer support skills and MCP server: install SDKs, build custom Support Worlds, triage tickets, and write calm customer replies.",
-			"version": "0.12.3",
+			"version": "0.12.4",
 			"category": "customer-support"
 		}
 	]

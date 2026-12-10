@@ -55,20 +55,20 @@ claude mcp add --transport http cstar https://www.cstar.help/api/mcp \
 ### Any agent (`skills.sh` / Vercel Labs CLI)
 
 ```bash
-npx skills add msjoshlopez/cstar-ai
+npx skills add cstar-help/cstar-ai
 ```
 
 ### Claude Code Plugin
 
 ```bash
-claude plugin marketplace add https://github.com/msjoshlopez/cstar-ai
+claude plugin marketplace add https://github.com/cstar-help/cstar-ai
 claude plugin install cstar@cstar-marketplace
 ```
 
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/msjoshlopez/cstar-ai
+gemini extensions install https://github.com/cstar-help/cstar-ai
 ```
 
 ### Google Antigravity

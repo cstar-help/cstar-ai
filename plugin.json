@@ -1,7 +1,7 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.3",
+	"version": "0.12.4",
 	"description": "Headless customer support platform ($15/seat flat). Preview cStar on your site with zero signup, wire up widgets and Help Centers via MCP, triage tickets, and draft calm replies.",
 	"logo": "assets/logo.svg",
 	"author": {
@@ -11,7 +11,7 @@
 	"homepage": "https://www.cstar.help/developers",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/msjoshlopez/cstar-ai"
+		"url": "https://github.com/cstar-help/cstar-ai"
 	},
 	"suggestedPrompts": [
 		"Preview how cStar Help Center and chat look on my website URL (no account needed)",

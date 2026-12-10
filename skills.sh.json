@@ -2,7 +2,7 @@
 	"name": "cstar",
 	"description": "Official cStar headless customer support skills for AI coding agents and support teams.",
 	"homepage": "https://www.cstar.help/developers",
-	"repository": "https://github.com/msjoshlopez/cstar-ai",
+	"repository": "https://github.com/cstar-help/cstar-ai",
 	"skills": [
 		"skills/cstar-setup",
 		"skills/cstar-headless",
