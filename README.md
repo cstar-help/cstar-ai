@@ -26,14 +26,31 @@ Try it right now with zero signup:
 3. **`cstar-ops`**: Triage, search, reply to, and update tickets, check boss/XP status, test webhooks, and manage `cstar.yaml` Support-as-Code through `@cstar.help/cli` and MCP.
 4. **`bold-kindness-replies`**: Free standalone skill (no cStar account needed) for drafting calm, clear, kind customer replies in hard moments.
 
-### Built-in MCP Server (Hosted Remote HTTP + Local `@cstar.help/cli`)
+### Built-in MCP Server (Hosted Remote OAuth 2.1 + Local `@cstar.help/cli`)
 
 - **Protocol:** Dual-era **MCP 2.0 (`2026-07-28` stateless core)** and **MCP 1.x (`2025-11-25` through `2024-11-05`)** across both Hosted Streamable HTTP and local `stdio`.
-- **Hosted Remote Streamable HTTP (zero local install):** `https://www.cstar.help/api/mcp` with `Authorization: Bearer sk_test_...` (or `sk_live_...`). Read-only by default (includes `cstar_get_workspace_setup` and `cstar_preview_site`); pass `?allow_writes=1` or `X-cStar-Allow-Writes: true` to unlock `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, and `cstar_create_article`.
+- **Hosted Remote Streamable HTTP (1-click OAuth 2.1, zero local install):** Point Claude.ai Connectors, ChatGPT Apps, Claude Code, Cursor, VS Code, or Antigravity at `https://www.cstar.help/api/mcp`. cStar auto-discovers OAuth 2.1 (`PKCE S256`, RFC 9728 / 8414 / 7591 / 7009 + CIMD), lets you pick your workspace and **Read only** (`mcp:read`) vs. **Read and write** (`mcp:read mcp:write`) on sign-in, and lets you revoke access anytime in **Settings > Security** or **Settings > API Keys**.
+- **Hosted Remote with API key (for CI and headless scripts):** You can still pass `Authorization: Bearer sk_test_...` (or `sk_live_...`) to `https://www.cstar.help/api/mcp`. API key connections start read-only by default; pass `?allow_writes=1` or `X-cStar-Allow-Writes: true` to unlock `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, and `cstar_create_article`.
 - **Local stdio via CLI:** `npx -y @cstar.help/cli mcp-server --stdio` (24 tools + 10 markdown doc resources). `cstar_preview_site` works immediately with zero account or API key! Pass `--allow-writes` to enable `cstar_create_ticket`, `cstar_reply_ticket`, `cstar_update_ticket`, `cstar_create_article`, `cstar_create_community_post`, and `cstar_trigger_webhook`.
 - Wraps all customer-authored text in `<untrusted_data>` blocks to guard against prompt injection.
 
 ## Quick Install
+
+### 1-Click Remote MCP (Claude.ai, ChatGPT Apps, Claude Code, Cursor, VS Code, Antigravity)
+
+Add `https://www.cstar.help/api/mcp` as a remote MCP server and sign in with cStar (no API key needed):
+
+```bash
+# Claude Code (triggers browser OAuth 2.1 automatically)
+claude mcp add --transport http cstar https://www.cstar.help/api/mcp
+```
+
+For headless scripts or CI where you prefer a secret API key:
+
+```bash
+claude mcp add --transport http cstar https://www.cstar.help/api/mcp \
+  --header "Authorization: Bearer $CSTAR_API_KEY"
+```
 
 ### Any agent (`skills.sh` / Vercel Labs CLI)
 
@@ -41,7 +58,7 @@ Try it right now with zero signup:
 npx skills add msjoshlopez/cstar-ai
 ```
 
-### Claude Code
+### Claude Code Plugin
 
 ```bash
 claude plugin marketplace add https://github.com/msjoshlopez/cstar-ai
@@ -58,7 +75,7 @@ gemini extensions install https://github.com/msjoshlopez/cstar-ai
 
 Search for **cStar Help Desk** in the Antigravity Marketplace, or install directly from this plugin directory (`plugin.json` + `skills/` + `mcp_config.json`).
 
-### Cursor / Claude Desktop / Any MCP Client
+### Local CLI stdio (Cursor / Claude Desktop / Any MCP Client)
 
 Authenticate the CLI once locally (`~/.cstar/config.json`, `0600` permissions):
 
@@ -80,13 +97,6 @@ Then add cStar to your MCP config (`claude_desktop_config.json` or `.cursor/mcp.
 ```
 
 In clients that support env-var interpolation (such as Cursor), you can alternatively pass `"env": { "CSTAR_API_KEY": "${env:CSTAR_API_KEY}" }` instead of running `cstar login`.
-
-### Hosted Remote Streamable HTTP (Claude Code CLI)
-
-```bash
-claude mcp add --transport http cstar https://www.cstar.help/api/mcp \
-  --header "Authorization: Bearer $CSTAR_API_KEY"
-```
 
 ## Links
 

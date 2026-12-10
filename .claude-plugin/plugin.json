@@ -1,6 +1,6 @@
 {
 	"name": "cstar",
-	"version": "0.12.2",
+	"version": "0.12.3",
 	"description": "cStar headless customer support skills and MCP server: install SDKs, embed custom ticket drawers, triage tickets via CLI/MCP, and write calm, kind customer replies.",
 	"author": {
 		"name": "cStar",

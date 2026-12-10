@@ -1,7 +1,7 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.2",
+	"version": "0.12.3",
 	"description": "Headless customer support platform ($15/seat flat). Preview cStar on your site with zero signup, wire up widgets and Help Centers via MCP, triage tickets, and draft calm replies.",
 	"logo": "assets/logo.svg",
 	"author": {

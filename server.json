@@ -20,28 +20,11 @@
 		"url": "https://github.com/msjoshlopez/cstar-ai",
 		"source": "github"
 	},
-	"version": "0.12.2",
+	"version": "0.12.3",
 	"remotes": [
 		{
 			"type": "streamable-http",
-			"url": "https://www.cstar.help/api/mcp",
-			"headers": [
-				{
-					"name": "Authorization",
-					"description": "Bearer authentication header using your cStar secret API key",
-					"value": "Bearer {api_key}",
-					"isRequired": true,
-					"isSecret": true,
-					"variables": {
-						"api_key": {
-							"description": "Your cStar secret API key (sk_test_... or sk_live_...)",
-							"placeholder": "sk_test_...",
-							"isRequired": true,
-							"isSecret": true
-						}
-					}
-				}
-			]
+			"url": "https://www.cstar.help/api/mcp"
 		}
 	],
 	"packages": [
@@ -67,9 +50,9 @@
 			"environmentVariables": [
 				{
 					"name": "CSTAR_API_KEY",
-					"description": "Your cStar secret API key (sk_test_... or sk_live_...). Overrides ~/.cstar/config.json if set.",
+					"description": "Optional cStar secret API key (sk_test_... or sk_live_...). Overrides ~/.cstar/config.json; not required for cstar_preview_site.",
 					"placeholder": "sk_test_...",
-					"isRequired": true,
+					"isRequired": false,
 					"isSecret": true
 				}
 			]
