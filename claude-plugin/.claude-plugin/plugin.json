@@ -1,0 +1,21 @@
+{
+	"name": "cstar",
+	"displayName": "cStar Help Desk",
+	"version": "0.12.4",
+	"description": "cStar headless customer support skills and OAuth 2.1 remote MCP server: install SDKs, embed custom ticket drawers, triage tickets, and write calm, kind customer replies.",
+	"author": {
+		"name": "cStar",
+		"url": "https://www.cstar.help"
+	},
+	"homepage": "https://www.cstar.help/developers",
+	"documentationUrl": "https://www.cstar.help/developers",
+	"supportUrl": "https://www.cstar.help/support",
+	"privacyPolicyUrl": "https://www.cstar.help/privacy",
+	"termsOfServiceUrl": "https://www.cstar.help/terms",
+	"repository": "https://github.com/cstar-help/cstar-ai",
+	"license": "MIT",
+	"icon": "./assets/logo.svg",
+	"keywords": ["cstar", "customer-support", "help-desk", "headless", "mcp", "sdk"],
+	"skills": "./skills/",
+	"mcpServers": "./.mcp.json"
+}
