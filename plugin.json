@@ -1,21 +1,31 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.4",
-	"description": "Headless customer support platform ($15/seat flat). Preview cStar on your site with zero signup, wire up widgets and Help Centers via MCP, triage tickets, and draft calm replies.",
+	"version": "0.12.5",
+	"description": "Headless customer support platform ($15/seat flat). Preview cStar on your site with zero signup, wire up widgets and Help Centers via OAuth 2.1 MCP, triage tickets, and draft calm replies.",
 	"logo": "assets/logo.svg",
-	"author": {
-		"name": "cStar",
-		"url": "https://www.cstar.help"
-	},
-	"homepage": "https://www.cstar.help/developers",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/cstar-help/cstar-ai"
-	},
 	"suggestedPrompts": [
 		"Preview how cStar Help Center and chat look on my website URL (no account needed)",
 		"Set up my new cStar team: get my widget snippet, support email, and draft starter Help Center articles",
 		"Draft a calm, clear reply for a customer asking about a duplicate charge"
-	]
+	],
+	"category": "Business",
+	"keywords": [
+		"cstar",
+		"customer-support",
+		"help-desk",
+		"headless",
+		"mcp",
+		"sdk",
+		"tickets",
+		"oauth"
+	],
+	"author": {
+		"name": "cStar",
+		"email": "hello@cstar.help",
+		"url": "https://www.cstar.help"
+	},
+	"homepage": "https://www.cstar.help/developers",
+	"repository": "https://github.com/cstar-help/cstar-ai",
+	"license": "MIT"
 }

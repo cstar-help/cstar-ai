@@ -1,7 +1,7 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.4",
+	"version": "0.12.5",
 	"description": "cStar headless customer support skills and OAuth 2.1 remote MCP server: install SDKs, embed custom ticket drawers, triage tickets, and write calm, kind customer replies.",
 	"author": {
 		"name": "cStar",

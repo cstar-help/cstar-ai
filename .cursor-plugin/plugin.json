@@ -1,8 +1,8 @@
 {
 	"name": "cstar",
 	"displayName": "cStar Help Desk",
-	"version": "0.12.4",
-	"description": "Build headless customer support UIs with @cstar.help/js, triage tickets via MCP, and draft calm, kind replies.",
+	"version": "0.12.5",
+	"description": "Build headless customer support UIs with @cstar.help/js, triage tickets via 1-click OAuth 2.1 MCP, and draft calm, kind replies.",
 	"author": {
 		"name": "cStar",
 		"url": "https://www.cstar.help"
@@ -12,5 +12,5 @@
 	"license": "MIT",
 	"logo": "assets/logo.svg",
 	"skills": "./skills/",
-	"mcpServers": "./mcp_config.json"
+	"mcpServers": "./.cursor-plugin/mcp.json"
 }

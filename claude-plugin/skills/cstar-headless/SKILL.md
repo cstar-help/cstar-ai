@@ -5,11 +5,11 @@ description: Build a headless customer support desk, embed a live ticket drawer 
 
 # Build a Headless Support Desk or Embedded Ticket Drawer
 
-cStar is a headless help desk. Every ticket, email thread, SLA timer, customer profile, and live update lives in one backend, so you can render tickets right inside your own product admin UI (or invent a custom "Support World" like the 8 live demos at `https://www.cstar.help/worlds`).
+cStar is a headless help desk. Every ticket, email thread, SLA timer, customer profile, and live update lives in one backend, so you can render tickets right inside your own product admin UI (or invent a custom "Support World" like the 8 live demos at https://www.cstar.help/worlds).
 
 ## Golden rule: thin server proxy, rich client UI
 
-Keep `CSTAR_SECRET_KEY` on your server. Expose small authenticated endpoints in your own app (Next.js Route Handlers, SvelteKit `+server.js` / remote functions, Express, etc.) that check your own admin auth first, then call `@cstar.help/js`.
+Keep your cStar secret key on your server. Expose small authenticated endpoints in your own app (Next.js Route Handlers, SvelteKit `+server.js` / remote functions, Express, etc.) that check your own admin auth first, then call `@cstar.help/js`.
 
 ## Pattern 1: Embed a customer's open tickets beside your order or billing page
 
@@ -19,8 +19,8 @@ Server endpoint (`GET /api/admin/support?email=...`):
 import { CStarClient } from '@cstar.help/js';
 
 const cstar = new CStarClient({
-	apiKey: process.env.CSTAR_SECRET_KEY!,
-	teamId: process.env.CSTAR_TEAM_ID!
+	apiKey: 'YOUR_SERVER_SECRET_KEY', // load from your server secret store
+	teamId: 'YOUR_TEAM_ID'
 });
 
 export async function getCustomerTickets(customerEmail: string) {
@@ -88,5 +88,5 @@ sub.on('change', (tickets) => {
 
 1. Match the host app's existing design system and framework; ask before adding new UI dependencies.
 2. Always guard your server endpoints with your app's admin/staff authentication.
-3. Never hardcode ticket statuses or priorities without checking `GET /settings` if the team customized them; default keys are `new`, `open`, `pending`, `waiting_on_customer`, `resolved`, `closed` and `critical`, `high`, `normal`, `low`.
-4. Test with an `sk_test_` key first (`npx @cstar.help/cli seed` creates sample tickets and customers in seconds).
+3. Never hardcode ticket statuses or priorities without checking `cstar_get_workspace_setup` if the team customized them; default keys are `new`, `open`, `pending`, `waiting_on_customer`, `resolved`, `closed` and `critical`, `high`, `normal`, `low`.
+4. Test with an `sk_test_` sandbox key first so live customer tickets are never touched.

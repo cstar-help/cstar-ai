@@ -1,8 +1,7 @@
 {
 	"mcpServers": {
 		"cstar": {
-			"command": "npx",
-			"args": ["-y", "@cstar.help/cli@0.12.2", "mcp-server", "--stdio"]
+			"serverUrl": "https://www.cstar.help/api/mcp"
 		}
 	}
 }
