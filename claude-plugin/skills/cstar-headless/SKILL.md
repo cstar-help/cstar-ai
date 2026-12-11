@@ -1,26 +1,24 @@
 ---
 name: cstar-headless
-description: Build a headless customer support desk, embed a live ticket drawer inside an existing admin panel, or create a custom Support World on top of @cstar.help/js. Use when the user wants support tickets beside orders, billing, or internal app tools instead of forcing agents into a separate help desk tab.
+description: Build a headless customer support desk, embed a live ticket drawer inside an existing admin panel, or create a custom Support World on top of the cStar JavaScript SDK. Use when the user wants support tickets beside orders, billing, or internal app tools instead of forcing agents into a separate help desk tab.
 ---
 
 # Build a Headless Support Desk or Embedded Ticket Drawer
 
-cStar is a headless help desk. Every ticket, email thread, SLA timer, customer profile, and live update lives in one backend, so you can render tickets right inside your own product admin UI (or invent a custom "Support World" like the 8 live demos at https://www.cstar.help/worlds).
+cStar is a headless help desk. Every ticket, email thread, SLA timer, customer profile, and live update lives in one backend, so teams can render tickets directly inside their own product admin UI or build a custom Support World.
 
 ## Golden rule: thin server proxy, rich client UI
 
-Keep your cStar secret key on your server. Expose small authenticated endpoints in your own app (Next.js Route Handlers, SvelteKit `+server.js` / remote functions, Express, etc.) that check your own admin auth first, then call `@cstar.help/js`.
+Keep the cStar secret key on the server. Expose small authenticated endpoints in the host app (Next.js Route Handlers, SvelteKit server routes, Express, or similar) that check the app's own admin auth first, then call the official cStar JavaScript SDK.
 
-## Pattern 1: Embed a customer's open tickets beside your order or billing page
+## Pattern 1: Embed a customer's open tickets beside an order or billing page
 
-Server endpoint (`GET /api/admin/support?email=...`):
+Server handler returning a customer's recent tickets with messages:
 
 ```typescript
-import { CStarClient } from '@cstar.help/js';
-
 const cstar = new CStarClient({
-	apiKey: 'YOUR_SERVER_SECRET_KEY', // load from your server secret store
-	teamId: 'YOUR_TEAM_ID'
+	apiKey: serverConfig.cstarSecretKey,
+	teamId: serverConfig.cstarTeamId
 });
 
 export async function getCustomerTickets(customerEmail: string) {
@@ -33,9 +31,9 @@ export async function getCustomerTickets(customerEmail: string) {
 }
 ```
 
-## Pattern 2: One-click action + reply + resolve from your own admin UI
+## Pattern 2: One-click action, reply, and resolve from an admin UI
 
-When an agent clicks "Refund $29" in your billing panel, execute the refund in your system, then post the reply and resolve the ticket in one server handler:
+When an agent triggers a billing action (like a refund) inside their admin panel, execute the business action first, then post the reply and resolve the ticket in one server handler:
 
 ```typescript
 export async function refundAndReply({
@@ -49,8 +47,7 @@ export async function refundAndReply({
 	amountLabel: string;
 	agentName: string;
 }) {
-	// 1. Run your own business action first (Stripe refund, license reset, etc.)
-	// await stripe.refunds.create({ ... });
+	// 1. Run the host app business action first (refund, license reset, etc.)
 
 	// 2. Save an internal audit note (optional)
 	await cstar.tickets.messages.create(ticketId, {
@@ -75,18 +72,18 @@ export async function refundAndReply({
 
 ## Pattern 3: Real-time sync across views
 
-Every change made through `@cstar.help/js` broadcasts to the built-in cStar inbox and every other connected desk immediately:
+Every change made through the cStar SDK broadcasts to the built-in cStar inbox and every other connected desk immediately:
 
 ```typescript
 const sub = cstar.tickets.subscribe(cstar.realtime, { status: 'open' });
 sub.on('change', (tickets) => {
-	// Update your UI state in real time
+	// Update UI state in real time
 });
 ```
 
 ## Checklist before shipping
 
 1. Match the host app's existing design system and framework; ask before adding new UI dependencies.
-2. Always guard your server endpoints with your app's admin/staff authentication.
-3. Never hardcode ticket statuses or priorities without checking `cstar_get_workspace_setup` if the team customized them; default keys are `new`, `open`, `pending`, `waiting_on_customer`, `resolved`, `closed` and `critical`, `high`, `normal`, `low`.
+2. Always guard server endpoints with the app's own admin authentication.
+3. Check `cstar_get_workspace_setup` instead of hardcoding custom ticket statuses or priorities; default keys are `new`, `open`, `pending`, `waiting_on_customer`, `resolved`, `closed` and `critical`, `high`, `normal`, `low`.
 4. Test with an `sk_test_` sandbox key first so live customer tickets are never touched.

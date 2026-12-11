@@ -1,8 +1,0 @@
-{
-	"mcpServers": {
-		"cstar": {
-			"type": "http",
-			"url": "https://www.cstar.help/api/mcp"
-		}
-	}
-}
